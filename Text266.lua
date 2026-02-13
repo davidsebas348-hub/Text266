@@ -98,20 +98,13 @@ RunService.RenderStepped:Connect(function()
 	local activeModels = {}
 
 	for _, obj in pairs(humFolder:GetDescendants()) do
-		if obj:IsA("Model") then
+		if obj:IsA("Model") 
+			and (obj.Name == "Cupid" or obj.Name == "Man1") 
+			and obj.Parent 
+			and obj.Parent.Name == "Cupid" then
 			
-			-- Caso 1: Modelo directamente llamado Cupid
-			if obj.Name == "Cupid" then
-				activeModels[obj] = true
-				createESP(obj)
-			end
-			
-			-- Caso 2: Man1 dentro de Cupid
-			if obj.Name == "Man1" and obj.Parent and obj.Parent.Name == "Cupid" then
-				activeModels[obj.Parent] = true
-				createESP(obj.Parent)
-			end
-			
+			activeModels[obj] = true
+			createESP(obj)
 		end
 	end
 
